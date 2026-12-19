@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 --- 
 
+## Unreleased (klartext79 fork)
+
+#### Changed
+* Underscores no longer format (`_x_`, `__x__`); only asterisks make text italic or bold. File names such as `01_tbc_products.csv` keep their underscores.
+* macOS test target for `swift test` (`Tests/TSMarkdownParserMacTests`).
+
 ## [2.1.5](https://github.com/laptobbe/TSMarkdownParser/releases/tag/2.1.5) (2018/03/07)
 Released on 2018/03/07.
 

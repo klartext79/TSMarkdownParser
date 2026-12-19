@@ -213,8 +213,10 @@ static NSString *const TSMarkdownLinkRegex          = @"\\[[^\\[]*?\\]\\([^\\)]*
 
 // inline enclosed regex
 static NSString *const TSMarkdownMonospaceRegex     = @"(`+)(\\s*.*?[^`]\\s*)(\\1)(?!`)";
-static NSString *const TSMarkdownStrongRegex        = @"(\\*\\*|__)(.+?)(\\1)";
-static NSString *const TSMarkdownEmRegex            = @"(\\*|_)(.+?)(\\1)";
+// Only asterisks format. Underscores stay as written: file names, sheet names and
+// identifiers ("01_tbc_products.csv", "snake_case") must never lose them.
+static NSString *const TSMarkdownStrongRegex        = @"(\\*\\*)(.+?)(\\1)";
+static NSString *const TSMarkdownEmRegex            = @"(\\*)(.+?)(\\1)";
 
 #pragma mark escaping parsing
 

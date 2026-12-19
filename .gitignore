@@ -29,3 +29,6 @@ Artifacts/
 # CocoaPods
 #
 #Pods/
+
+# SwiftPM
+.build/

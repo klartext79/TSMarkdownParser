@@ -50,11 +50,12 @@ https://www.example.net
 
 Emphasis
 *Em*
-_Em_
 **Strong**
-__Strong__
 
 ````
+
+Underscores never format in this fork: `_x_` and `__x__` stay as written, so file
+names and identifiers such as `01_tbc_products.csv` keep their underscores.
 
 # Requirements
 TSMarkdownParser 2.x requires Xcode 7 or newer.
@@ -83,7 +84,7 @@ You can configure how the markdown is to be displayed by changing the different 
 Below is an example of how parsing of the bold tag is implemented. You can add your own parsing using the same addParsingRuleWithRegularExpression:block: method. You can add a parsing rule to the standardParser or to your own instance of the parser. If you want to use any of the configuration properties within makesure you use a weak reference to the parser so you don't create a retain cycle.
 
 ````objc
-NSRegularExpression *boldParsing = [NSRegularExpression regularExpressionWithPattern:@"(\\*\\*|__)(.+?)(\\1)" options:kNilOptions error:nil];
+NSRegularExpression *boldParsing = [NSRegularExpression regularExpressionWithPattern:@"(\\*\\*)(.+?)(\\1)" options:kNilOptions error:nil];
 __weak TSMarkdownParser *weakSelf = self;
 [self addParsingRuleWithRegularExpression:boldParsing block:^(NSTextCheckingResult *match, NSMutableAttributedString *attributedString) {
     [attributedString deleteCharactersInRange:[match rangeAtIndex:3]];

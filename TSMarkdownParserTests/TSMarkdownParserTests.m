@@ -102,18 +102,20 @@
     XCTAssertEqualObjects(attributedString.string, @"Hello\nI drink in a café everyday");
 }
 
-- (void)testStandardBoldParsingUnderscores {
+- (void)testStandardBoldParsingUnderscoresStayAsWritten {
+    // Underscores never format (file names like "01_tbc_products.csv" must keep them).
     UIFont *font = self.standardParser.strongAttributes[NSFontAttributeName];
     NSAttributedString *attributedString = [self.standardParser attributedStringFromMarkdown:@"Hello\nI drink in __a café__ everyday"];
-    XCTAssertEqualObjects([attributedString attribute:NSFontAttributeName atIndex:20 effectiveRange:NULL], font);
-    XCTAssertEqualObjects(attributedString.string, @"Hello\nI drink in a café everyday");
+    XCTAssertNotEqualObjects([attributedString attribute:NSFontAttributeName atIndex:22 effectiveRange:NULL], font);
+    XCTAssertEqualObjects(attributedString.string, @"Hello\nI drink in __a café__ everyday");
 }
 
-- (void)testStandardEmParsingUnderscores {
+- (void)testStandardEmParsingUnderscoresStayAsWritten {
+    // Underscores never format (file names like "01_tbc_products.csv" must keep them).
     UIFont *font = self.standardParser.emphasisAttributes[NSFontAttributeName];
     NSAttributedString *attributedString = [self.standardParser attributedStringFromMarkdown:@"Hello\nI drink in _a café_ everyday"];
-    XCTAssertEqualObjects([attributedString attribute:NSFontAttributeName atIndex:20 effectiveRange:NULL], font);
-    XCTAssertEqualObjects(attributedString.string, @"Hello\nI drink in a café everyday");
+    XCTAssertNotEqualObjects([attributedString attribute:NSFontAttributeName atIndex:22 effectiveRange:NULL], font);
+    XCTAssertEqualObjects(attributedString.string, @"Hello\nI drink in _a café_ everyday");
 }
 
 - (void)testStandardMonospaceParsing {
@@ -164,7 +166,7 @@
         [snippets removeObject:snippet];
     };
 
-    NSAttributedString *attributedString = [self.standardParser attributedStringFromMarkdown:@"**Tennis Court** Stand *under* the spectacular glass-and-steel roof.\n\n__Strawberries and Cream__ _From_ your `seat`.\n\n**Worn Grass** See the *progress* of the `tournament`."];
+    NSAttributedString *attributedString = [self.standardParser attributedStringFromMarkdown:@"**Tennis Court** Stand *under* the spectacular glass-and-steel roof.\n\n**Strawberries and Cream** *From* your `seat`.\n\n**Worn Grass** See the *progress* of the `tournament`."];
     [attributedString enumerateAttributesInRange:NSMakeRange(0, attributedString.length)
                                          options:NSAttributedStringEnumerationLongestEffectiveRangeNotRequired
                                       usingBlock:^(NSDictionary *attributes, NSRange range, BOOL *stop) {

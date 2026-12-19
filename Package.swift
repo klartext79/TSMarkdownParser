@@ -22,6 +22,11 @@ let package = Package(
             dependencies: [],
             path: "TSMarkdownParser",
             publicHeadersPath: "."
+        ),
+        .testTarget(
+            name: "TSMarkdownParserMacTests",
+            dependencies: ["TSMarkdownParser"],
+            path: "Tests/TSMarkdownParserMacTests"
         )
     ]
 )
